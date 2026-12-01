@@ -122,5 +122,5 @@ Do not put solutions here: only what the subject gives, and tools that check a p
 ## Resources
 
 - The subjects of the C++ modules, CPP00 to CPP09, on the intranet
-- Git submodules - https://git-scm.com/book/en/v2/Git-Tools-Submodules
-- `man diff`, `man cut`, `man tar`
+- [Git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules)
+- [`man diff`](https://man.archlinux.org/man/diff), [`man cut`](https://man.archlinux.org/man/cut), [`man tar`](https://man.archlinux.org/man/tar.1)
