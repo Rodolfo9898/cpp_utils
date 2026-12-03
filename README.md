@@ -15,8 +15,8 @@ during the review.
 
 ### Layout
 
-Only two of the ten modules attach files to their subject: CPP00 and CPP09. CPP01 to
-CPP08 give nothing beyond the subject itself, so they have no folder here.
+Only three of the ten modules attach files to their subject: CPP00, CPP07 and CPP09.
+CPP01 to CPP06 and CPP08 give nothing beyond the subject itself, so they have no folder here.
 
 One folder per module, then per exercise, with the files kept as the subject gives them:
 
@@ -27,6 +27,9 @@ cpp_utils/
 │       ├── Account.hpp
 │       ├── tests.cpp
 │       └── 19920104_091532.log
+├── cpp07/
+│   └── ex02/                   # the attached test main of "Array"
+│       └── main.cpp
 ├── cpp09/
 │   └── ex00/                   # the attached tarball of "Bitcoin Exchange"
 │       └── cpp_09.tgz          # cpp_09/data.csv, the price database
@@ -51,6 +54,25 @@ cd ex02 && make
 cut -d' ' -f2- ../eval_helper/cpp_utils/cpp00/ex02/19920104_091532.log > /tmp/ref.txt
 diff /tmp/ref.txt /tmp/mine.txt
 ```
+
+**CPP07 ex02** ("Array") gives `main.cpp`, the test main of the subject: it fills an
+`Array<int>` of 750 random numbers, copies it in a scope (copy constructor and
+assignment), checks that the copy did not change the original, and then reads
+`numbers[-2]` and `numbers[750]`, which must throw and be caught. The student writes
+`Array.hpp` (and `Array.tpp`); the main is only given. Keeping it here lets an evaluator
+check that the given file was not modified, and run it against the student's class
+(it includes `<Array.hpp>`, so the folder of the header goes with `-I`):
+
+```sh
+diff eval_helper/cpp_utils/cpp07/ex02/main.cpp <their given main, if they kept it>
+c++ -Wall -Wextra -Werror -std=c++98 -I ex02/include \
+    eval_helper/cpp_utils/cpp07/ex02/main.cpp -o /tmp/array && /tmp/array; echo "status $?"
+```
+
+It must end with status 0 and print two lines on the error output, the messages of the
+two exceptions (the subject does not fix their text). A "didn't save the same value!!"
+means the copy shares memory with the original (a shallow copy); a crash on the two
+bad indexes means the bounds are not checked. Under `valgrind` it must report no leak.
 
 **CPP09 ex00** ("Bitcoin Exchange") gives `cpp_09.tgz`, which holds the database of
 bitcoin prices, `cpp_09/data.csv`. The tarball is kept here as it is. The Makefile of
